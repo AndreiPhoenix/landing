@@ -1,186 +1,122 @@
-# Ui-Kit
+# Landing — BrewLab
 
-Библиотека переиспользуемых UI-компонентов на React + TypeScript.
-Опубликована в npm и используется в проекте [Landing](https://github.com/username/landing).
+Лендинг кофейного бренда **BrewLab**, собранный на компонентах из собственной
+библиотеки [Ui-Kit](https://github.com/username/ui-kit).
 
-## Состав библиотеки
+## Идея
 
-| Компонент | Тип | Описание |
-|---|---|---|
-| `Button` | Простой | Кнопка с вариантами `primary` / `secondary` / `ghost`, размерами `sm` / `md` / `lg`, состоянием загрузки |
-| `Input` | Простой | Поле ввода с `label`, `placeholder`, состоянием ошибки и размерами |
-| `Accordion` | Сложный | Аккордеон с управлением открытым элементом, принимает массив `items` |
-| `Modal` | Сложный | Модальное окно с заголовком, закрытием по клику на фон и кнопке `×` |
-| `Card` | Составной | Карточка товара: изображение, заголовок, цена, кнопка действия |
+Одностраничный сайт для вымышленной кофейни, продающей кофе моносортов.
+Задача — показать, что все компоненты Ui-Kit работают вместе как единая
+дизайн-система.
 
-## Установка
+## Структура страницы (5 секций)
+
+| Секция | Что используется из Ui-Kit |
+|---|---|
+| **Шапка** | `Button` (variant `ghost`) |
+| **Hero** | `Button` (variant `primary`, size `lg`) |
+| **Преимущества / товары** | `Card` × 3 (изображение + заголовок + цена + кнопка) |
+| **FAQ** | `Accordion` (3 вопроса) |
+| **Подвал / подписка** | `Input` + `Button` |
+| **Модальное окно** | `Modal` (открывается по «联系我们» / «开始订购») |
+
+## Стек
+
+- React 18 + TypeScript + Vite
+- `@username/ui-kit` — собственная библиотека компонентов (NPM-зависимость)
+
+## Установка и запуск
 
 ```bash
-npm install @username/ui-kit
+# 1. Клонировать репозиторий
+git clone https://github.com/username/landing.git
+cd landing
+
+# 2. Установить зависимости (включая @username/ui-kit из npm)
+npm install
+
+# 3. Запустить dev-сервер
+npm run dev
 ```
 
-Требования: `react >= 18`, `react-dom >= 18` (указаны в `peerDependencies`).
+Откроется на `http://localhost:5173`.
 
-## Использование
+### Сборка
 
-```tsx
-import { Button, Input, Accordion, Card, Modal } from '@username/ui-kit'
+```bash
+npm run build      # результат в dist/
+npm run preview    # локальный предпросмотр сборки
+```
 
-export function Example() {
-  return (
-    <>
-      <Button variant="primary" size="lg" onClick={() => alert('Клик')}>
-        Нажми меня
-      </Button>
+## Зависимость от Ui-Kit
 
-      <Input
-        label="Email"
-        placeholder="you@example.com"
-        error="Некорректный адрес"
-      />
-
-      <Accordion
-        items={[
-          { title: 'Вопрос 1', content: 'Ответ 1' },
-          { title: 'Вопрос 2', content: 'Ответ 2' },
-        ]}
-      />
-
-      <Card
-        image="https://picsum.photos/300/200"
-        title="Товар"
-        price="¥68"
-        onAction={() => console.log('В корзину')}
-      />
-
-      <Modal open={true} title="Заголовок" onClose={() => {}}>
-        Содержимое модального окна
-      </Modal>
-    </>
-  )
+```json
+{
+  "dependencies": {
+    "@username/ui-kit": "^1.0.0"
+  }
 }
 ```
 
-## API компонентов
+Импорт компонентов:
 
-### Button
-
-| Prop | Тип | По умолчанию | Описание |
-|---|---|---|---|
-| `variant` | `'primary' \| 'secondary' \| 'ghost'` | `'primary'` | Визуальный стиль |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Размер |
-| `isLoading` | `boolean` | `false` | Блокирует кнопку и показывает «加载中...» |
-| `onClick` | `() => void` | — | Обработчик клика |
-| `children` | `React.ReactNode` | — | Содержимое кнопки |
-
-### Input
-
-| Prop | Тип | По умолчанию | Описание |
-|---|---|---|---|
-| `label` | `string` | — | Подпись над полем |
-| `placeholder` | `string` | — | Плейсхолдер |
-| `error` | `string` | — | Текст ошибки (красная рамка + подпись) |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Размер |
-| `value` | `string` | — | Значение |
-| `onChange` | `(e) => void` | — | Обработчик изменения |
-
-### Accordion
-
-| Prop | Тип | По умолчанию | Описание |
-|---|---|---|---|
-| `items` | `{ title: string; content: React.ReactNode }[]` | — | Элементы аккордеона |
-| `defaultOpenIndex` | `number` | `-1` | Индекс открытого по умолчанию элемента |
-
-### Modal
-
-| Prop | Тип | По умолчанию | Описание |
-|---|---|---|---|
-| `open` | `boolean` | — | Открыто ли окно |
-| `title` | `string` | — | Заголовок |
-| `onClose` | `() => void` | — | Закрытие (клик по фону или `×`) |
-| `children` | `React.ReactNode` | — | Содержимое |
-
-### Card
-
-| Prop | Тип | По умолчанию | Описание |
-|---|---|---|---|
-| `image` | `string` | — | URL изображения |
-| `title` | `string` | — | Заголовок |
-| `price` | `string` | — | Цена |
-| `onAction` | `() => void` | — | Клик по кнопке «加入购物车» |
-
-## Storybook (документация компонентов)
-
-Каждый компонент описан в Storybook с демонстрацией всех вариантов и состояний.
-
-```bash
-npm install
-npm run storybook
+```tsx
+import { Button, Input, Accordion, Card, Modal } from '@username/ui-kit'
 ```
 
-Откроется на `http://localhost:6006`.
+Если пакет ещё не опубликован в npm, для локальной разработки можно временно
+подключить его по пути:
 
-**Живая документация:** https://ui-kit-username.vercel.app
-
-## Разработка
-
-```bash
-# Установка зависимостей
-npm install
-
-# Запуск Storybook
-npm run storybook
-
-# Сборка библиотеки (dist/)
-npm run build
-
-# Сборка статического Storybook (storybook-static/)
-npm run build-storybook
+```json
+"@username/ui-kit": "file:../ui-kit"
 ```
 
-### Структура проекта
+> ⚠️ При использовании `file:`-зависимости убедитесь, что в `vite.config.ts`
+> библиотеки `react` и `react-dom` вынесены в `external` — иначе возможна
+> ошибка «два экземпляра React».
+
+## Единый стиль
+
+Цвета и отступы вынесены в `src/theme.ts` и используются во всех секциях,
+чтобы компоненты из Ui-Kit смотрелись органично:
+
+```ts
+export const theme = {
+  colors: { primary: '#2563eb', text: '#111827', muted: '#6b7280', border: '#e5e7eb' },
+  spacing: { sm: 8, md: 16, lg: 32, xl: 64 },
+}
+```
+
+## Структура проекта
 
 ```
-ui-kit/
-├── .storybook/             # конфигурация Storybook
+landing/
 ├── src/
-│   ├── components/
-│   │   ├── Button/         # Button.tsx + Button.stories.tsx + index.ts
-│   │   ├── Input/
-│   │   ├── Accordion/
-│   │   ├── Modal/
-│   │   └── Card/
-│   ├── index.ts            # экспорт всех компонентов и типов
+│   ├── App.tsx          # сборка страницы из секций и компонентов Ui-Kit
+│   ├── theme.ts         # цвета и отступы
+│   ├── main.tsx
 │   └── index.css
-├── vite.config.ts          # library-mode сборка (ESM + CJS)
+├── index.html
+├── vite.config.ts
 └── package.json
-```
-
-### Публикация новой версии
-
-```bash
-# 1. Поднять версию (patch/minor/major)
-npm version patch
-
-# 2. Собрать
-npm run build
-
-# 3. Опубликовать
-npm publish --access public
 ```
 
 ## Деплой
 
-| Что | Где | Build Command | Output Directory |
-|---|---|---|---|
-| Storybook | Vercel | `npm run build-storybook` | `storybook-static` |
-| Пакет | npm | `npm publish --access public` | — |
+Проект задеплоен на **Vercel**.
+
+| Параметр | Значение |
+|---|---|
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+| Install Command | `npm install` |
 
 **Ссылки:**
 
-- Storybook (деплой): https://ui-kit-username.vercel.app
-- Пакет в npm: https://www.npmjs.com/package/@username/ui-kit
-- Лендинг (использует библиотеку): https://landing-username.vercel.app
+- Лендинг (деплой): https://landing-username.vercel.app
+- Ui-Kit (Storybook): https://ui-kit-username.vercel.app
+- Ui-Kit (репозиторий): https://github.com/username/ui-kit
+- Ui-Kit (npm): https://www.npmjs.com/package/@username/ui-kit
 
 ## Лицензия
 
